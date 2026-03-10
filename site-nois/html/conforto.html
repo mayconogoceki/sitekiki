@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Um abraço pra você ❤️</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .container-conforto {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* O QUADRO BRANCO */
+        .quadro-lousa {
+            background: white;
+            border: 12px solid #d2b48c; /* Cor de madeira clara default */
+            border-radius: 10px;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.5),
+                inset 0 0 10px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 700px;
+            min-height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+            transition: border-color 1s ease; /* Transição suave para a borda */
+        }
+
+        /* Detalhe do suporte de apagador */
+        .quadro-lousa::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: 50px;
+            width: 100px;
+            height: 10px;
+            background: #bc9d70;
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* O TEXTO DENTRO DO QUADRO */
+        #textoConforto {
+            font-size: 1.8rem;
+            line-height: 1.4;
+            color: #333; 
+            font-family: 'Comic Sans MS', 'cursive', sans-serif; 
+            font-weight: bold;
+        }
+
+        .botoes-conforto {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="starCanvas"></canvas>
+
+    <div class="container-conforto">
+        <div class="quadro-lousa">
+            <div id="textoConforto"></div>
+        </div>
+        
+        <div class="botoes-conforto">
+            <a href="index.html" class="voltar">← Voltar</a>
+            <button onclick="novaMensagem()" class="btn-recarregar">Outra mensagem ✨</button>
+        </div>
+    </div>
+
+    <script src="js/estrelas.js"></script>
+    <script src="js/tempo_real.js"></script>
+
+    <script>
+        // 1. MENSAGENS NORMAIS (O DIA TODO)
+        const mensagensNormais = [
+            "Ei, respira fundo. Eu estou aqui com você. ❤️",
+            "Você é a pessoa mais forte que eu conheço. Isso vai passar.",
+            "O nosso amor é maior que qualquer dia ruim. Te amo! 🌹",
+            "Tudo bem não estar bem o tempo todo. Eu cuido de você.",
+            "Você é o meu sol. Não deixa essa nuvem esconder seu brilho. ✨",
+            "Queria poder te dar um abraço bem apertado agora. 🤗",
+            "Você é incrível, inteligente e a mulher da minha vida.",
+            "Lembre-se: o nosso amor é maior que qualquer dia ruim. Te amo! 🌹",
+            "Não deixa um dia ruim convencer você de coisas que não são verdade.",
+            "Você é mais forte do que imagina, mesmo quando se sente pequena.",
+            "Eu tenho orgulho de você até nos dias em que você não tem.",
+            "Se o mundo pesar, divide comigo. Não precisa carregar sozinha.",
+            "Você é meu lugar favorito no universo inteiro.",
+            "Respira… devagar. Eu fico aqui até passar.",
+            "Nada do que você sente é exagero. Seu coração é profundo, não fraco.",
+            "Mesmo em silêncio, eu continuo do seu lado.",
+            "Você ilumina mais do que percebe.",
+            "Se hoje doer, amanhã a gente cuida melhor.",
+            "Eu escolheria você em todos os cenários possíveis.",
+            "Seu sorriso ainda é minha coisa favorita.",
+            "Você não precisa ser perfeita pra ser incrível.",
+            "Descansa… o mundo pode esperar um pouco.",
+            "Eu admiro a forma como você continua tentando.",
+            "Você merece carinho até nos dias difíceis.",
+            "Eu tô aqui. Não é frase bonita, é promessa.",
+            "Você transforma qualquer caos em algo mais leve.",
+            "Nunca duvide do quanto você é importante pra mim.",
+            "Você não está sozinha, nem por um segundo.",
+            "Seu coração é uma das coisas mais bonitas que já conheci.",
+            "Mesmo cansada, você ainda é incrível.",
+            "Eu confio em você mais do que você confia em si mesma às vezes.",
+            "Você é suficiente, exatamente como é.",
+            "Tudo fica melhor quando você lembra quem é.",
+            "Você é minha calma em meio ao barulho.",
+            "Se estiver difícil, a gente atravessa junto.",
+            "Seu esforço nunca passa despercebido.",
+            "Você faz diferença na minha vida todos os dias.",
+            "Eu admiro sua coragem até quando você não percebe.",
+            "Você é meu abrigo favorito.",
+            "Nada no mundo muda o que eu sinto por você.",
+            "Você merece paz, descanso e carinho.",
+            "Se hoje não foi bom, amanhã a gente tenta de novo.",
+            "O mundo é melhor com você nele.",
+            "Você é prioridade, não opção.",
+            "Seu coração é casa pra mim.",
+            "Nada é maior que a gente quando estamos juntos.",
+            "Você é meu pensamento favorito.",
+            "O mundo não seria o mesmo sem você.",
+            "Você é o melhor acaso da minha vida.",
+            "Você merece ser cuidada também.",
+            "Eu admiro sua força silenciosa.",
+            "Você é minha pessoa favorita.",
+            "Você transforma dias comuns em especiais.",
+            "Independente do dia… eu continuo aqui. ❤️"
+        ];
+
+        const mensagensSussurro = [
+            "Tem coisas que eu só penso depois da meia-noite… e quase todas envolvem você.",
+            "A madrugada me deixa com vontade de sentir você mais perto.",
+            "Se você estivesse aqui agora, o silêncio não duraria muito.",
+            "Tem algo no escuro que me faz desejar seu toque.",
+            "Eu fico imaginando como seria encostar em você agora.",
+            "A culpa é da madrugada… ela me deixa mais ousado.",
+            "Se o mundo dorme, a gente podia aproveitar o momento.",
+            "Quando a noite cai, meu pensamento corre direto pra você.",
+            "Tem desejos que só aparecem depois das 00:00.",
+            "Se eu estivesse aí… eu não manteria tanta distância.",
+            "A noite é longa demais pra fingir que eu não quero você.",
+            "Você faz minha mente viajar longe nessa hora.",
+            "Imagina se eu sussurrasse tudo o que estou pensando agora.",
+            "A madrugada me deixa com vontade de testar limites.",
+            "Eu queria sentir sua respiração bem perto da minha.",
+            "Tem pensamentos que eu só admito nesse horário.",
+            "O escuro deixa tudo mais intenso… inclusive a gente.",
+            "Eu aposto que você também pensa nessas coisas à noite.",
+            "Tem algo em você que combina com madrugada.",
+            "Se eu estivesse aí agora… a gente esqueceria o sono.",
+            "Meu corpo reage quando penso em você nessa hora.",
+            "A noite desperta um lado meu que só você conhece.",
+            "Se eu pudesse escolher, estaria colado em você agora.",
+            "Tem uma energia diferente quando penso em nós dois.",
+            "Quanto mais tarde fica… mais eu quero você por perto.",
+            "A madrugada transforma saudade em desejo.",
+            "Seu toque é a primeira coisa que vem à minha mente.",
+            "Entre o silêncio e a escuridão… eu escolho você.",
+            "Se fosse pra quebrar regras, começaria agora.",
+            "Você faz a noite parecer pequena demais.",
+            "Tem algo no ar que me puxa pra você.",
+            "Eu não prometo me comportar se você estiver aqui.",
+            "A madrugada deixa tudo mais sincero.",
+            "Meu pensamento fica perigoso depois da meia-noite.",
+            "Eu queria descobrir até onde vai essa tensão.",
+            "O jeito que eu penso em você agora não é inocente.",
+            "Se o relógio parar, eu nem reclamaria.",
+            "Você é minha melhor distração nessa hora.",
+            "O silêncio da noite só aumenta minha vontade.",
+            "Eu queria transformar esses pensamentos em realidade."
+            ];
+
+    
+
+        let ultimaMensagem = -1;
+        const display = document.getElementById('textoConforto');
+        const quadro = document.querySelector('.quadro-lousa');
+
+        function novaMensagem() {
+            display.innerHTML = '';
+            
+            const agora = new Date();
+            const hora = agora.getHours();
+            
+            // Verifica o horário para escolher a lista
+            let listaAtual;
+            if (hora >= 0 && hora < 4) {
+                listaAtual = mensagensSussurro;
+                quadro.style.borderColor = "#c084fc"; // Borda roxa no modo sussurro
+            } else {
+                listaAtual = mensagensNormais;
+                quadro.style.borderColor = "#d2b48c"; // Borda madeira no modo normal
+            }
+
+            let indiceAleatorio;
+            do {
+                indiceAleatorio = Math.floor(Math.random() * listaAtual.length);
+            } while (indiceAleatorio === ultimaMensagem);
+
+            ultimaMensagem = indiceAleatorio;
+            const fraseAleatoria = listaAtual[indiceAleatorio];
+            
+            let i = 0;
+            function digitar() {
+                if (i < fraseAleatoria.length) {
+                    display.innerHTML += fraseAleatoria.charAt(i);
+                    i++;
+                    setTimeout(digitar, 50);
+                }
+            }
+            digitar();
+        }
+
+        document.addEventListener('DOMContentLoaded', novaMensagem);
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Onde você está ❤️</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+</head>
+
+<body>
+
+<canvas id="starCanvas"></canvas>
+<canvas id="auroraCanvas"></canvas>
+
+<h1>📍 Quero saber onde você está</h1>
+<p class="subtitle">Mesmo longe, eu encontro você ❤️</p>
+
+<div class="container-acoes-centrais">
+
+<div id="map" style="
+height:400px;
+width:80%;
+margin:auto;
+border-radius:20px;
+margin-top:40px;
+"></div>
+
+<br>
+
+<button class="btn-musica" onclick="pegarLocalizacao()">
+Compartilhar localização
+</button>
+
+<br><br>
+
+<a href="index.html" class="voltar">Voltar</a>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="js/localizacao.js"></script>
+
+<div id="map"></div>
+</body>
+</html>
